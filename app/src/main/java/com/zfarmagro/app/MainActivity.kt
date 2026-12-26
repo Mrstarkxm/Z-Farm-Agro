@@ -106,7 +106,12 @@ class MainActivity:Activity() {
   val other=input("Other expense (PKR)","0","0")
   val revenue=input("Crop revenue (PKR)","0","0")
   val notes=input("Observation / Notes","Crop condition, issue...")
-  btn("Attach Photo"){startActivityForResult(Intent(Intent.ACTION_OPEN_DOCUMENT).apply{type="image/*";addCategory(Intent.CATEGORY_OPENABLE)},9)}
+  btn("Attach Photo") {
+    val photoIntent = Intent(Intent.ACTION_OPEN_DOCUMENT)
+    photoIntent.type = "image/*"
+    photoIntent.addCategory(Intent.CATEGORY_OPENABLE)
+    startActivityForResult(photoIntent, 9)
+}
   btn("Save Activity"){db.addLog(f.id,type.selectedItem.toString(),date.text.toString(),st.text.toString(),en.text.toString(),item.text.toString(),brand.text.toString(),qty.text.toString(),purpose.text.toString(),stage.text.toString(),worker.text.toString(),hours.text.toString().toDoubleOrNull()?:0.0,machine.text.toString(),diesel.text.toString().toDoubleOrNull()?:0.0,labour.text.toString().toDoubleOrNull()?:0.0,other.text.toString().toDoubleOrNull()?:0.0,revenue.text.toString().toDoubleOrNull()?:0.0,photo?.toString()?:"",notes.text.toString());detail()}
   btn("Cancel"){detail()}
  }
